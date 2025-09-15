@@ -7,10 +7,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.example.aiprototyping.ui.SeparatePaymentNavHost
+import com.example.aiprototyping.ui.SeparatePaymentViewModel
 import com.example.aiprototyping.ui.theme.AIPrototypingTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,21 +19,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AIPrototypingTheme {
+                val viewModel = remember { SeparatePaymentViewModel() }
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    SampleUi(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                    SeparatePaymentNavHost(
+                        modifier = Modifier.padding(innerPadding),
+                        viewModel = viewModel
                     )
                 }
             }
         }
     }
-}
-
-@Composable
-private fun SampleUi(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
 }
